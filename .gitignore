@@ -38,3 +38,4 @@ android/app/capacitor.build.gradle
 
 # 桌面打包产物
 release-build/
+.signing/

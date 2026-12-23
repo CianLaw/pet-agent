@@ -124,9 +124,14 @@
   $('skinMask').addEventListener('click', closeSkin);
 
   /* ---------- 设置 ---------- */
-  const APP_VERSION = '5.9.9';
+  const APP_VERSION = '5.10.0';
   const REPO = 'CianLaw/pet-agent';
   const CHANGELOG = [
+    { v: '5.10.0', items: [
+      '全新「游戏库」：收录 47 款国外大作的资讯库，中文名/简介/类型/价格/发行日期一应俱全',
+      '点「前往 Steam 下载」直达官方商店页，正版购买、官方安装，不托管任何安装包',
+      '愿望单收藏：看到心动的游戏一键加入，顶部按钮随时筛出你的收藏',
+      '搜索 + 类型筛选 + 同类推荐，找游戏不再翻商店；数据每周自动同步最新价格' ] },
     { v: '5.9.9', items: ['更新日志收纳：不再平铺展开，点「检查更新」那一横即可打开独立日志界面', '查看日志与检查更新拆成两个独立入口：按钮只管检查更新', '手机 / 电脑主窗口 / 桌宠设置面板三端统一'] },
     { v: '5.9.8', items: ['声音不再被系统静音：首次点按自动解锁音频，喂食/摸摸/问候/天气配音稳定出声', '桌面天气播报修复：天气台词在桌面真正生效（网络限制 + 函数冲突一并解决）', '天气台词配上了专属语音：下雨/晴天/寒冷都会开口提醒，三端统一'] },
     { v: '5.9.7', items: ['立绘 2x 高清化：团团全套贴图分辨率翻倍，手机上不再发糊/像素化', '兔娘两款式 + 裙摆/耳/丝带部件同步高清'] },
@@ -400,4 +405,170 @@
   }
   $('chatSend').addEventListener('click', chatSend);
   $('chatInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') chatSend(); });
+
+  /* ================= 游戏库 ================= */
+  const GWISH = 'doubao_pet_wishlist';
+  const gs = { q: '', tag: '全部', wishOnly: false };
+  let curGameM = null;
+
+  const gData = () => (window.GAMES_DATA && Array.isArray(window.GAMES_DATA.games))
+    ? window.GAMES_DATA : { games: [], updated: '', count: 0 };
+  const gWish = () => {
+    try {
+      const a = JSON.parse(localStorage.getItem(GWISH) || '[]');
+      return Array.isArray(a) ? a.map(Number).filter(Boolean) : [];
+    } catch { return []; }
+  };
+  const gSetWish = (ids) => {
+    localStorage.setItem(GWISH, JSON.stringify([...new Set(ids)]));
+    $('gameWishNum').textContent = gWish().length;
+  };
+  const gToggleWish = (id) => {
+    const ids = gWish();
+    const i = ids.indexOf(id);
+    if (i >= 0) ids.splice(i, 1); else ids.push(id);
+    gSetWish(ids);
+    return i < 0;
+  };
+
+  function gFilter() {
+    const q = gs.q.trim().toLowerCase();
+    const wish = gWish();
+    return gData().games.filter((g) => {
+      if (gs.wishOnly && !wish.includes(g.appid)) return false;
+      if (gs.tag !== '全部' && !g.genres.includes(gs.tag)) return false;
+      if (!q) return true;
+      return (g.name + ' ' + (g.nameEn || '') + ' ' + g.dev).toLowerCase().includes(q);
+    }).sort((a, b) => (b.weight || 0) - (a.weight || 0));
+  }
+
+  function gRenderTags() {
+    const cnt = new Map();
+    gData().games.forEach((g) => g.genres.forEach((t) => cnt.set(t, (cnt.get(t) || 0) + 1)));
+    const tags = [...cnt.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).map(([t]) => t).slice(0, 8);
+    $('gameTags').innerHTML = ['全部', ...tags].map((t) =>
+      `<div class="game-tag${gs.tag === t ? ' on' : ''}" data-tag="${t}">${t}</div>`
+    ).join('');
+    $('gameTags').querySelectorAll('.game-tag').forEach((el) => {
+      el.addEventListener('click', () => { gs.tag = el.dataset.tag; gRenderTags(); gRenderGrid(); });
+    });
+  }
+
+  function gRenderGrid() {
+    const list = gFilter();
+    const wish = gWish();
+    const grid = $('gameGrid');
+    if (!list.length) {
+      grid.innerHTML = '';
+      $('gameEmpty').classList.remove('hidden');
+      $('gameEmpty').textContent = gs.wishOnly ? '愿望单还是空的，点封面右上角的心就能收藏' : '没找到匹配的游戏，换个词试试';
+      return;
+    }
+    $('gameEmpty').classList.add('hidden');
+    grid.innerHTML = list.map((g) => `
+      <div class="game-card" data-appid="${g.appid}">
+        <div class="game-card-cover">
+          ${g.cover ? `<img src="${g.cover}" alt="${g.name}" loading="lazy" />` : ''}
+          <button class="game-card-like${wish.includes(g.appid) ? ' on' : ''}" data-like="${g.appid}" aria-label="愿望单">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 1 1 19.4 13z"/></svg>
+          </button>
+          <span class="game-card-price${g.isFree ? ' free' : ''}">${g.price}</span>
+        </div>
+        <div class="game-card-body">
+          <div class="game-card-name">${g.name}</div>
+          <div class="game-card-dev">${g.dev}</div>
+        </div>
+      </div>
+    `).join('');
+
+    grid.querySelectorAll('.game-card').forEach((c) => {
+      c.addEventListener('click', () => openGDetail(Number(c.dataset.appid)));
+    });
+    grid.querySelectorAll('.game-card-like').forEach((b) => {
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const on = gToggleWish(Number(b.dataset.like));
+        b.classList.toggle('on', on);
+        if (gs.wishOnly) gRenderGrid();
+      });
+    });
+  }
+
+  function openGDetail(appid) {
+    const g = gData().games.find((x) => x.appid === appid);
+    if (!g) return;
+    curGameM = g;
+    $('gdCoverM').src = g.cover || '';
+    $('gdCoverM').parentElement.style.display = g.cover ? 'block' : 'none';
+    $('gdNameM').textContent = g.name;
+    $('gdNameEnM').textContent = g.nameEn || '';
+    $('gdMetaM').innerHTML = [
+      `<span class="gd-chip accent">${g.price}</span>`,
+      ...g.genres.filter((t) => t !== g.price).map((t) => `<span class="gd-chip">${t}</span>`),
+      g.release ? `<span class="gd-chip">${g.release}</span>` : '',
+      `<span class="gd-chip">${g.dev}</span>`,
+      g.pub && g.pub !== g.dev ? `<span class="gd-chip">发行：${g.pub}</span>` : ''
+    ].join('');
+    $('gdDescM').textContent = g.desc || '暂无简介';
+    $('gdShotsM').innerHTML = (g.shots || []).map((s) =>
+      `<img src="${s}" alt="" onerror="this.style.display='none'" />`
+    ).join('');
+    $('gdShotsM').style.display = (g.shots && g.shots.length) ? 'flex' : 'none';
+
+    // 同类推荐：同类型里按热度取前 6 款，排除自己
+    const same = gData().games
+      .filter((x) => x.appid !== g.appid && x.genres.some((t) => g.genres.includes(t)))
+      .sort((a, b) => (b.weight || 0) - (a.weight || 0))
+      .slice(0, 6);
+    $('gdMoreWrapM').style.display = same.length ? 'block' : 'none';
+    $('gdMoreM').innerHTML = same.map((x) => `
+      <div class="gd-more-card" data-appid="${x.appid}">
+        <img src="${x.cover || ''}" alt="${x.name}" />
+        <span>${x.name}</span>
+      </div>
+    `).join('');
+    $('gdMoreM').querySelectorAll('.gd-more-card').forEach((el) => {
+      el.addEventListener('click', () => openGDetail(Number(el.dataset.appid)));
+    });
+    const statParts = [];
+    if (g.pub) statParts.push('发行商 ' + g.pub);
+    if (g.weight) statParts.push('Steam 推荐 ' + g.weight.toLocaleString('zh-CN') + ' 条');
+    if (g.release) statParts.push('发售 ' + g.release);
+    $('gdStatM').textContent = statParts.join(' · ');
+    $('gameDetailSheet').querySelector('.gd-scroll').scrollTop = 0;
+    $('gdWishM').textContent = gWish().includes(g.appid) ? '已在愿望单 · 点击移出' : '加入愿望单';
+    $('gameDetailSheet').classList.remove('hidden');
+  }
+
+  function openGames() {
+    const d = gData();
+    $('gameMeta').textContent = d.games.length ? `${d.games.length} 款国外游戏 · 更新于 ${d.updated}` : '数据未载入';
+    $('gameWishNum').textContent = gWish().length;
+    gRenderTags();
+    gRenderGrid();
+    $('gameSheet').classList.remove('hidden');
+  }
+
+  $('btnGames').addEventListener('click', openGames);
+  $('gameClose').addEventListener('click', () => $('gameSheet').classList.add('hidden'));
+  $('gameMask').addEventListener('click', () => $('gameSheet').classList.add('hidden'));
+  $('gdCloseM').addEventListener('click', () => $('gameDetailSheet').classList.add('hidden'));
+  $('gameDetailMask').addEventListener('click', () => $('gameDetailSheet').classList.add('hidden'));
+  $('gameSearch').addEventListener('input', (e) => { gs.q = e.target.value; gRenderGrid(); });
+  $('gameWishToggle').addEventListener('click', () => {
+    gs.wishOnly = !gs.wishOnly;
+    $('gameWishToggle').classList.toggle('on', gs.wishOnly);
+    gRenderGrid();
+  });
+  $('gdWishM').addEventListener('click', () => {
+    if (!curGameM) return;
+    const on = gToggleWish(curGameM.appid);
+    $('gdWishM').textContent = on ? '已在愿望单 · 点击移出' : '加入愿望单';
+    gRenderGrid();
+  });
+  $('gdGoM').addEventListener('click', () => {
+    if (!curGameM) return;
+    // 手机端用系统浏览器打开 Steam 官方页
+    window.open(curGameM.link, '_blank', 'noopener');
+  });
 })();

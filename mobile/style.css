@@ -253,3 +253,156 @@ body {
   from { opacity: 1; transform: translateY(0) scale(0.8); }
   to { opacity: 0; transform: translateY(-90px) scale(1.2); }
 }
+
+/* ============ 游戏库（手机端） ============ */
+.game-sheet .sheet-mask { background: rgba(6,9,18,0.55); }
+.game-full, .game-detail-full {
+  top: 0 !important; bottom: 0 !important;
+  max-height: 100% !important; height: 100%;
+  display: flex; flex-direction: column;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  border-radius: 0 !important;
+  overflow: hidden;
+}
+.game-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-shrink: 0; }
+.game-head-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.game-head-title b { font-size: 17px; font-weight: 700; }
+.game-head-title span { font-size: 10.5px; color: rgba(255,255,255,0.45); }
+
+.game-search-wrap {
+  position: relative; display: flex; align-items: center; gap: 8px;
+  margin-bottom: 10px; flex-shrink: 0;
+}
+.game-search-ico { position: absolute; left: 11px; width: 15px; height: 15px; color: rgba(255,255,255,0.4); pointer-events: none; }
+#gameSearch {
+  flex: 1; min-width: 0; height: 38px; border-radius: 12px; padding: 0 12px 0 33px;
+  background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.12);
+  color: #fff; font-size: 13px; font-family: inherit; outline: none;
+  -webkit-appearance: none; appearance: none;
+}
+#gameSearch::placeholder { color: rgba(255,255,255,0.33); }
+#gameSearch:focus { border-color: rgba(140,170,255,0.5); background: rgba(255,255,255,0.13); }
+#gameSearch::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+.game-wish-toggle {
+  flex-shrink: 0; height: 38px; padding: 0 12px; border-radius: 12px;
+  background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.75); font-size: 12px; font-family: inherit;
+  transition: all .15s; white-space: nowrap;
+}
+.game-wish-toggle b { font-weight: 700; color: #fff; margin-left: 2px; }
+.game-wish-toggle.on { background: rgba(255,110,152,0.2); border-color: rgba(255,110,152,0.5); color: #ffc2d6; }
+
+.game-tags { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 4px; flex-shrink: 0; scrollbar-width: none; }
+.game-tags::-webkit-scrollbar { display: none; }
+.game-tag {
+  flex-shrink: 0; padding: 6px 12px; border-radius: 9px; font-size: 12px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.66); transition: all .14s; white-space: nowrap;
+}
+.game-tag.on {
+  background: linear-gradient(135deg, rgba(122,176,255,0.95), rgba(154,123,255,0.95));
+  border-color: transparent; color: #fff; font-weight: 600;
+  box-shadow: 0 3px 12px rgba(122,150,255,0.4);
+}
+
+.game-grid {
+  flex: 1; overflow-y: auto; display: grid;
+  grid-template-columns: repeat(2, 1fr); gap: 10px;
+  align-content: start; padding-bottom: 8px; grid-auto-rows: max-content;
+  -webkit-overflow-scrolling: touch;
+}
+.game-card {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px; overflow: hidden; position: relative;
+  align-self: start; height: fit-content;
+  transition: transform .14s, background .14s;
+}
+.game-card:active { transform: scale(0.975); background: rgba(255,255,255,0.12); }
+.game-card-cover { position: relative; width: 100%; padding-top: 46.74%; overflow: hidden; background: rgba(255,255,255,0.04); }
+.game-card-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.game-card-price {
+  position: absolute; left: 6px; bottom: 6px; z-index: 2;
+  padding: 2px 6px; border-radius: 5px; font-size: 9.5px; font-weight: 600;
+  background: rgba(10,14,26,0.8); color: #cfe0ff;
+}
+.game-card-price.free { color: #9ef0c0; }
+.game-card-like {
+  position: absolute; right: 5px; top: 5px; z-index: 2;
+  width: 26px; height: 26px; border-radius: 8px; border: none;
+  background: rgba(10,14,26,0.6); color: rgba(255,255,255,0.8);
+  display: flex; align-items: center; justify-content: center;
+}
+.game-card-like svg { width: 14px; height: 14px; }
+.game-card-like.on { background: rgba(255,84,136,0.92); color: #fff; }
+.game-card-like.on svg { fill: #fff; stroke: #fff; }
+.game-card-body { padding: 7px 8px 9px; }
+.game-card-name { font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.game-card-dev { font-size: 10px; color: rgba(255,255,255,0.42); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.game-empty { padding: 40px 0; text-align: center; font-size: 13px; color: rgba(255,255,255,0.4); }
+.game-foot { flex-shrink: 0; font-size: 9.5px; color: rgba(255,255,255,0.3); text-align: center; padding-top: 6px; }
+
+/* 详情 */
+.gd-cover { position: relative; width: 100%; padding-top: 46.74%; border-radius: 12px; overflow: hidden; margin-bottom: 12px; flex-shrink: 0; background: rgba(255,255,255,0.05); }
+.gd-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.gd-head { margin-bottom: 8px; }
+.gd-head .game-head-title span { font-size: 10.5px; }
+.gd-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; flex-shrink: 0; }
+.gd-chip { font-size: 11px; padding: 4px 9px; border-radius: 7px; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.72); }
+.gd-chip.accent { background: rgba(122,176,255,0.22); color: #bcd6ff; font-weight: 600; }
+.gd-desc { flex-shrink: 0; font-size: 13px; line-height: 1.75; color: rgba(255,255,255,0.78); }
+.gd-shots {
+  display: flex; gap: 8px; overflow-x: auto; margin-top: 12px;
+  padding-bottom: 4px; flex-shrink: 0; scrollbar-width: none;
+}
+.gd-shots::-webkit-scrollbar { display: none; }
+.gd-shots img {
+  height: 132px; border-radius: 9px; flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.1); object-fit: cover;
+}
+.gd-spacer { flex: 1; }
+.gd-actions { display: flex; gap: 10px; padding-top: 12px; flex-shrink: 0; margin-top: auto; }
+.gd-btn {
+  flex: 1; height: 46px; border-radius: 13px; border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.09); color: rgba(255,255,255,0.85);
+  font-size: 14px; font-family: inherit; font-weight: 600;
+}
+.gd-btn:active { transform: scale(0.98); }
+.gd-btn.primary {
+  background: linear-gradient(135deg, #7ab0ff, #9a7bff); border-color: transparent;
+  color: #fff; box-shadow: 0 6px 18px rgba(122,150,255,0.4);
+}
+
+/* 浅色主题 */
+body[data-ui="light"] .game-card { background: #fff; border-color: rgba(51,65,94,0.1); }
+body[data-ui="light"] .game-card-name { color: #33415e; }
+body[data-ui="light"] .game-card-dev { color: rgba(51,65,94,0.5); }
+body[data-ui="light"] #gameSearch { background: rgba(51,65,94,0.06); border-color: rgba(51,65,94,0.12); color: #33415e; }
+body[data-ui="light"] .game-wish-toggle,
+body[data-ui="light"] .game-tag { background: rgba(51,65,94,0.06); border-color: rgba(51,65,94,0.12); color: rgba(51,65,94,0.7); }
+body[data-ui="light"] .gd-desc { color: rgba(51,65,94,0.8); }
+body[data-ui="light"] .gd-chip { background: rgba(51,65,94,0.07); color: rgba(51,65,94,0.7); }
+
+/* 详情页滚动区 + 同类推荐 */
+.gd-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+.gd-scroll::-webkit-scrollbar { width: 0; }
+.gd-more { margin-top: 16px; }
+.gd-more-title { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.6); margin-bottom: 8px; }
+.gd-more-list { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.gd-more-list::-webkit-scrollbar { display: none; }
+.gd-more-card { flex-shrink: 0; width: 128px; }
+.gd-more-card img { width: 128px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); display: block; }
+.gd-more-card span {
+  display: block; font-size: 10.5px; margin-top: 4px; color: rgba(255,255,255,0.72);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+body[data-ui="light"] .gd-more-card span { color: rgba(51,65,94,0.75); }
+body[data-ui="light"] .gd-more-title { color: rgba(51,65,94,0.6); }
+
+/* 详情底部统计行 */
+.gd-stat {
+  margin: 14px 0 2px; padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  font-size: 10.5px; line-height: 1.7; color: rgba(255,255,255,0.36);
+}

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file:; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self' data:" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file: https://*.steamstatic.com; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self' data:" />
   <title>豆包桌宠 · 主界面</title>
   <link rel="stylesheet" href="main-window.css" />
 </head>
@@ -29,6 +29,10 @@
       <div class="mw-nav-item" data-page="module">
         <svg class="mw-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         模块
+      </div>
+      <div class="mw-nav-item" data-page="game">
+        <svg class="mw-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4"/><circle cx="16" cy="10.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.5" r="0.9" fill="currentColor" stroke="none"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
+        游戏库
       </div>
       <div class="mw-nav-item" data-page="setting">
         <svg class="mw-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9 2 2 0 1 1-2.8 2.8 1.7 1.7 0 0 0-1.9.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3 2 2 0 1 1-2.8-2.8 1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9 2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h.1a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
@@ -78,6 +82,29 @@
         <div class="mw-module-tip">部分模块保存后需重启桌宠生效</div>
       </section>
 
+      <!-- 游戏库 -->
+      <section class="mw-page hidden" id="page-game">
+        <div class="mw-game-top">
+          <h2 class="mw-title">游戏库 <span class="mw-sub" id="mwGameMeta">正在载入…</span></h2>
+          <div class="mw-game-tools">
+            <div class="mw-game-searchbox">
+              <svg class="mw-game-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="mwGameSearch" type="text" placeholder="搜索游戏 / 开发商" />
+            </div>
+            <button class="mw-game-wishbtn" id="mwWishFilter" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 1 1 19.4 13z"/></svg>
+              愿望单 <b id="mwWishCount">0</b>
+            </button>
+          </div>
+        </div>
+        <div class="mw-game-tags" id="mwGameTags"></div>
+        <div class="mw-game-grid" id="mwGameGrid"></div>
+        <div class="mw-game-empty hidden" id="mwGameEmpty"></div>
+        <div class="mw-game-foot">
+          <span id="mwGameFoot">数据来源 Steam 官方公开接口 · 点击卡片查看详情，下载安装请前往 Steam 官方商店</span>
+        </div>
+      </section>
+
       <!-- 设置 -->
       <section class="mw-page hidden" id="page-setting">
         <h2 class="mw-title">设置</h2>
@@ -119,6 +146,36 @@
     </div>
   </div>
 
+  <!-- 游戏详情弹窗 -->
+  <div class="mw-modal hidden" id="gameModal">
+    <div class="mw-modal-mask" id="gameModalMask"></div>
+    <div class="mw-modal-box mw-game-detail">
+      <div class="mw-game-detail-cover"><img id="gdCover" alt="" /></div>
+      <div class="mw-modal-head">
+        <div class="mw-game-detail-title">
+          <span class="mw-modal-title" id="gdName">--</span>
+          <span class="mw-game-detail-en" id="gdNameEn"></span>
+        </div>
+        <span class="mw-modal-close" id="gameModalClose">✕</span>
+      </div>
+      <div class="mw-modal-body">
+        <div class="mw-game-detail-meta" id="gdMeta"></div>
+        <div class="mw-game-detail-desc" id="gdDesc"></div>
+        <div class="mw-game-shots" id="gdShots"></div>
+        <div class="mw-game-more" id="gdMoreWrap">
+          <div class="mw-game-more-title">同类推荐</div>
+          <div class="mw-game-more-list" id="gdMore"></div>
+        </div>
+        <div class="mw-game-stat" id="gdStat"></div>
+      </div>
+      <div class="mw-game-detail-actions">
+        <button class="mw-btn" id="gdWish">加入愿望单</button>
+        <button class="mw-btn primary" id="gdGo">前往 Steam 官方页</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="games.js"></script>
   <script src="changelog.js"></script>
   <script src="main-window.js"></script>
 </body>

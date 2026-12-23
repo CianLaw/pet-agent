@@ -20,12 +20,13 @@
   /* ---------- 导航切换 ---------- */
   function activatePage(page) {
     document.querySelectorAll('.mw-nav-item').forEach((n) => n.classList.toggle('active', n.dataset.page === page));
-    ['home', 'skin', 'module', 'setting'].forEach((p) => {
+    ['home', 'skin', 'module', 'game', 'setting'].forEach((p) => {
       $('page-' + p).classList.toggle('hidden', p !== page);
     });
     if (page === 'home') loadHome();
     if (page === 'skin') loadSkins();
     if (page === 'module') loadModules();
+    if (page === 'game') renderGamePage();
     if (page === 'setting') loadSettingsForm();
   }
   document.querySelectorAll('.mw-nav-item').forEach((el) => {
@@ -228,10 +229,208 @@
     if (e.key === 'Escape') closeChangelog();
   });
 
+  /* ================= 游戏库 ================= */
+  const WISH_KEY = 'doubao_pet_wishlist';
+  let gameState = { q: '', tag: '全部', wishOnly: false, list: [] };
+
+  function getWishlist() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
+      return Array.isArray(raw) ? raw.map(Number).filter(Boolean) : [];
+    } catch { return []; }
+  }
+  function setWishlist(ids) {
+    localStorage.setItem(WISH_KEY, JSON.stringify([...new Set(ids)]));
+    updateWishCount();
+  }
+  function toggleWish(appid) {
+    const ids = getWishlist();
+    const i = ids.indexOf(appid);
+    if (i >= 0) ids.splice(i, 1); else ids.push(appid);
+    setWishlist(ids);
+    return i < 0;
+  }
+  function updateWishCount() {
+    const n = getWishlist().length;
+    if ($('mwWishCount')) $('mwWishCount').textContent = n;
+  }
+
+  function gameData() {
+    const d = window.GAMES_DATA;
+    return d && Array.isArray(d.games) ? d : { games: [], updated: '', count: 0 };
+  }
+
+  function filterGames() {
+    const all = gameData().games;
+    const q = gameState.q.trim().toLowerCase();
+    const wish = getWishlist();
+    return all.filter((g) => {
+      if (gameState.wishOnly && !wish.includes(g.appid)) return false;
+      if (gameState.tag !== '全部' && !g.genres.includes(gameState.tag)) return false;
+      if (!q) return true;
+      return (g.name + ' ' + (g.nameEn || '') + ' ' + g.dev).toLowerCase().includes(q);
+    }).sort((a, b) => (b.weight || 0) - (a.weight || 0));
+  }
+
+  function renderTags() {
+    const all = gameData().games;
+    const counter = new Map();
+    all.forEach((g) => g.genres.forEach((t) => counter.set(t, (counter.get(t) || 0) + 1)));
+    const tags = [...counter.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).map(([t]) => t);
+    const list = ['全部', ...tags.slice(0, 8)];
+    $('mwGameTags').innerHTML = list.map((t) =>
+      `<div class="mw-game-tag${gameState.tag === t ? ' active' : ''}" data-tag="${t}">${t}</div>`
+    ).join('');
+    $('mwGameTags').querySelectorAll('.mw-game-tag').forEach((el) => {
+      el.addEventListener('click', () => { gameState.tag = el.dataset.tag; renderTags(); renderGrid(); });
+    });
+  }
+
+  function renderGrid() {
+    const list = filterGames();
+    gameState.list = list;
+    const wish = getWishlist();
+    const grid = $('mwGameGrid');
+    if (!list.length) {
+      grid.innerHTML = '';
+      const empty = $('mwGameEmpty');
+      empty.classList.remove('hidden');
+      empty.textContent = gameState.wishOnly ? '愿望单还是空的，点卡片右上角的心收藏' : '没有找到匹配的游戏，换个关键词试试';
+      return;
+    }
+    $('mwGameEmpty').classList.add('hidden');
+    grid.innerHTML = list.map((g) => `
+      <div class="mw-game-card" data-appid="${g.appid}">
+        <div class="mw-game-cover">
+          ${g.cover
+            ? `<img src="${g.cover}" alt="${g.name}" loading="lazy" />`
+            : `<div class="mw-game-cover-fallback">暂无封面</div>`}
+          <button class="mw-game-like${wish.includes(g.appid) ? ' on' : ''}" data-like="${g.appid}" title="加入/移出愿望单">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 1 1 19.4 13z"/></svg>
+          </button>
+          <span class="mw-game-price${g.isFree ? ' free' : ''}">${g.price}</span>
+        </div>
+        <div class="mw-game-body">
+          <div class="mw-game-name" title="${g.name}">${g.name}</div>
+          <div class="mw-game-dev">${g.dev}</div>
+        </div>
+      </div>
+    `).join('');
+
+    grid.querySelectorAll('.mw-game-card').forEach((card) => {
+      card.addEventListener('click', () => openGameDetail(Number(card.dataset.appid)));
+    });
+    grid.querySelectorAll('.mw-game-like').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = Number(btn.dataset.like);
+        const added = toggleWish(id);
+        btn.classList.toggle('on', added);
+        if (gameState.wishOnly) renderGrid();
+      });
+    });
+  }
+
+  let curGame = null;
+  function openGameDetail(appid) {
+    const g = gameData().games.find((x) => x.appid === appid);
+    if (!g) return;
+    curGame = g;
+    $('gdCover').src = g.cover || '';
+    $('gdCover').style.display = g.cover ? 'block' : 'none';
+    $('gdName').textContent = g.name;
+    $('gdNameEn').textContent = g.nameEn || '';
+    // 类型里若已含"免费开玩"，就不再和价格标签重复展示
+    const genreChips = g.genres.filter((t) => t !== g.price);
+    $('gdMeta').innerHTML = [
+      `<span class="mw-game-chip accent">${g.price}</span>`,
+      ...genreChips.map((t) => `<span class="mw-game-chip">${t}</span>`),
+      g.release ? `<span class="mw-game-chip">${g.release}</span>` : '',
+      `<span class="mw-game-chip">${g.dev}</span>`,
+      g.pub && g.pub !== g.dev ? `<span class="mw-game-chip">发行：${g.pub}</span>` : ''
+    ].join('');
+    $('gdDesc').textContent = g.desc || '暂无简介';
+    $('gdShots').innerHTML = (g.shots || []).map((s) =>
+      `<img src="${s}" alt="${g.name} 截图" onerror="this.style.display='none'" />`
+    ).join('');
+    $('gdShots').style.display = (g.shots && g.shots.length) ? 'flex' : 'none';
+
+    // 同类推荐：同类型按热度取前 6，排除自己
+    const same = gameData().games
+      .filter((x) => x.appid !== g.appid && x.genres.some((t) => g.genres.includes(t)))
+      .sort((a, b) => (b.weight || 0) - (a.weight || 0))
+      .slice(0, 6);
+    $('gdMoreWrap').style.display = same.length ? 'block' : 'none';
+    $('gdMore').innerHTML = same.map((x) => `
+      <div class="mw-game-more-card" data-appid="${x.appid}">
+        <img src="${x.cover || ''}" alt="${x.name}" />
+        <span>${x.name}</span>
+      </div>
+    `).join('');
+    $('gdMore').querySelectorAll('.mw-game-more-card').forEach((el) => {
+      el.addEventListener('click', () => openGameDetail(Number(el.dataset.appid)));
+    });
+    const statParts = [];
+    if (g.pub) statParts.push('发行商 ' + g.pub);
+    if (g.weight) statParts.push('Steam 推荐 ' + g.weight.toLocaleString('zh-CN') + ' 条');
+    if (g.release) statParts.push('发售 ' + g.release);
+    $('gdStat').textContent = statParts.join(' · ');
+    $('gameModal').querySelector('.mw-modal-body').scrollTop = 0;
+    const wished = getWishlist().includes(g.appid);
+    $('gdWish').textContent = wished ? '已在愿望单 · 点击移出' : '加入愿望单';
+    $('gameModal').classList.remove('hidden');
+  }
+  function closeGameDetail() { $('gameModal').classList.add('hidden'); curGame = null; }
+
+  function renderGamePage() {
+    const d = gameData();
+    $('mwGameMeta').textContent = d.games.length
+      ? `${d.games.length} 款国外游戏 · 数据更新于 ${d.updated}`
+      : '数据未载入';
+    updateWishCount();
+    renderTags();
+    renderGrid();
+  }
+
+  if ($('mwGameSearch')) {
+    $('mwGameSearch').addEventListener('input', (e) => {
+      gameState.q = e.target.value;
+      renderGrid();
+    });
+  }
+  if ($('mwWishFilter')) {
+    $('mwWishFilter').addEventListener('click', () => {
+      gameState.wishOnly = !gameState.wishOnly;
+      $('mwWishFilter').classList.toggle('active', gameState.wishOnly);
+      renderGrid();
+    });
+  }
+  if ($('gameModalMask')) $('gameModalMask').addEventListener('click', closeGameDetail);
+  if ($('gameModalClose')) $('gameModalClose').addEventListener('click', closeGameDetail);
+  if ($('gdWish')) {
+    $('gdWish').addEventListener('click', () => {
+      if (!curGame) return;
+      const added = toggleWish(curGame.appid);
+      $('gdWish').textContent = added ? '已在愿望单 · 点击移出' : '加入愿望单';
+      renderGrid();
+    });
+  }
+  if ($('gdGo')) {
+    $('gdGo').addEventListener('click', async () => {
+      if (!curGame) return;
+      const r = await window.petAgent.openExternal(curGame.link);
+      if (!r || !r.ok) $('gdGo').textContent = '打开失败，请手动访问 Steam';
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeGameDetail();
+  });
+
   /* ---------- 初始化 ---------- */
   window.petAgent.getSettings().then((s) => {
     if (s && s.ok) $('mwVersion').textContent = 'v' + s.version;
   });
+  updateWishCount();
   const pageFromUrl = new URLSearchParams(location.search).get('page');
-  activatePage(['home', 'skin', 'module', 'setting'].includes(pageFromUrl) ? pageFromUrl : 'home');
+  activatePage(['home', 'skin', 'module', 'game', 'setting'].includes(pageFromUrl) ? pageFromUrl : 'home');
 })();

@@ -92,5 +92,7 @@ contextBridge.exposeInMainWorld('petAgent', {
       return file && file.path ? file.path : '';
     }
   },
-  trashFiles: (paths) => ipcRenderer.invoke('trash-files', paths)
+  trashFiles: (paths) => ipcRenderer.invoke('trash-files', paths),
+  // 打开外部链接（游戏库跳转 Steam 官方商店页），只允许 https
+  openExternal: (url) => ipcRenderer.invoke('open-external', url)
 });

@@ -9,7 +9,7 @@
  */
 'use strict';
 
-const { app, BrowserWindow, ipcMain, screen, Menu, dialog, powerMonitor, desktopCapturer } = require('electron');
+const { app, BrowserWindow, ipcMain, screen, Menu, dialog, powerMonitor, desktopCapturer, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
@@ -1012,6 +1012,18 @@ ipcMain.handle('refresh-balance', async () => {
 });
 
 ipcMain.handle('quit-app', () => app.quit());
+
+// 打开外部链接（游戏库 → Steam 官方商店页）。只放行 https，防止被注入任意协议
+ipcMain.handle('open-external', async (_e, url) => {
+  try {
+    const u = new URL(String(url));
+    if (u.protocol !== 'https:') return { ok: false, error: 'protocol' };
+    await shell.openExternal(u.toString());
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: String(err && err.message ? err.message : err) };
+  }
+});
 
 // 双击宠物 → 打开 APP 主界面（完整信息在主界面看，悬浮窗保持清爽）
 ipcMain.on('open-main-window', () => openMainWindow());

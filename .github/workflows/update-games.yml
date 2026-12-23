@@ -1,0 +1,60 @@
+name: 游戏库数据维护
+
+on:
+  # 每周一 03:00 UTC（北京时间 11:00）自动同步 Steam 价格/版本/发行信息
+  schedule:
+    - cron: '0 3 * * 1'
+  # 也支持在 Actions 页面手动点一下立刻同步
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-games
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: 同步 Steam 游戏数据
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 准备 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 抓取并更新游戏数据
+        run: node scripts/fetch-games.js
+
+      - name: 提交变更
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          PATHS="renderer/games.json renderer/games.js mobile/games.json mobile/games.js renderer/assets/games mobile/assets/games"
+          if git diff --quiet -- $PATHS && [ -z "$(git ls-files --others --exclude-standard -- $PATHS)" ]; then
+            echo "本次同步无数据变化，无需提交。"
+            exit 0
+          fi
+          git add -A $PATHS
+          git commit -m "chore(游戏库): 自动同步 Steam 数据 $(date -u '+%Y-%m-%d')"
+          git push
+
+      - name: 同步结果摘要
+        if: always()
+        run: |
+          node -e "
+            try {
+              const d = require('./renderer/games.json');
+              console.log('当前入库：' + d.games.length + ' 款 | 数据日期：' + d.updated);
+            } catch (e) {
+              console.log('未能读取 games.json：' + e.message);
+            }
+          "

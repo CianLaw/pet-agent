@@ -27,6 +27,9 @@
         </div>
       </div>
       <div class="topbar-right">
+        <button class="ico-btn" id="btnGames" aria-label="游戏库">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4"/><circle cx="16" cy="10.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.5" r="0.9" fill="currentColor" stroke="none"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
+        </button>
         <button class="ico-btn" id="btnSkin" aria-label="皮肤">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="0.6"/><circle cx="17.5" cy="10.5" r="0.6"/><circle cx="8.5" cy="7.5" r="0.6"/><circle cx="6.5" cy="12.5" r="0.6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.5-1-.3-.3-.5-.6-.5-1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-5-4.5-9-10-9z"/></svg>
         </button>
@@ -157,6 +160,58 @@
     </section>
   </div>
 
+  <!-- 游戏库 -->
+  <section class="sheet game-sheet hidden" id="gameSheet">
+    <div class="sheet-mask" id="gameMask"></div>
+    <div class="sheet-body game-full">
+      <div class="game-head">
+        <div class="game-head-title">
+          <b>游戏库</b>
+          <span id="gameMeta">--</span>
+        </div>
+        <span class="log-close" id="gameClose">✕</span>
+      </div>
+      <div class="game-search-wrap">
+        <svg class="game-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="gameSearch" type="search" placeholder="搜索游戏 / 开发商" />
+        <button class="game-wish-toggle" id="gameWishToggle" type="button">愿望单 <b id="gameWishNum">0</b></button>
+      </div>
+      <div class="game-tags" id="gameTags"></div>
+      <div class="game-grid" id="gameGrid"></div>
+      <div class="game-empty hidden" id="gameEmpty"></div>
+      <div class="game-foot">数据来自 Steam 官方公开接口 · 下载安装请前往 Steam 官方商店</div>
+    </div>
+  </section>
+
+  <!-- 游戏详情 -->
+  <section class="sheet game-sheet hidden" id="gameDetailSheet">
+    <div class="sheet-mask" id="gameDetailMask"></div>
+    <div class="sheet-body game-detail-full">
+      <div class="gd-scroll">
+        <div class="gd-cover"><img id="gdCoverM" alt="" /></div>
+        <div class="game-head gd-head">
+          <div class="game-head-title">
+            <b id="gdNameM">--</b>
+            <span id="gdNameEnM"></span>
+          </div>
+          <span class="log-close" id="gdCloseM">✕</span>
+        </div>
+        <div class="gd-meta" id="gdMetaM"></div>
+        <div class="gd-desc" id="gdDescM"></div>
+        <div class="gd-shots" id="gdShotsM"></div>
+        <div class="gd-more" id="gdMoreWrapM">
+          <div class="gd-more-title">同类推荐</div>
+          <div class="gd-more-list" id="gdMoreM"></div>
+        </div>
+        <div class="gd-stat" id="gdStatM"></div>
+      </div>
+      <div class="gd-actions">
+        <button class="gd-btn" id="gdWishM">加入愿望单</button>
+        <button class="gd-btn primary" id="gdGoM">前往 Steam 下载</button>
+      </div>
+    </div>
+  </section>
+
   <!-- 更新日志全屏界面 -->
   <section class="sheet hidden" id="logSheet">
     <div class="sheet-mask" id="logMask"></div>
@@ -170,6 +225,7 @@
   </section>
 
   <script src="main-pet.js?v=1"></script>
+  <script src="games.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

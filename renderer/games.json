@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "source": "Steam Store 官方公开 API",
   "note": "仅展示资讯，点击前往 Steam 官方商店页下载",
   "count": 47,
@@ -26,7 +26,7 @@
       "isFree": false,
       "cover": "assets/games/271590.jpg",
       "link": "https://store.steampowered.com/app/271590",
-      "weight": 1909763
+      "weight": 1910269
     },
     {
       "appid": 1174180,
@@ -50,7 +50,7 @@
       "isFree": false,
       "cover": "assets/games/1174180.jpg",
       "link": "https://store.steampowered.com/app/1174180",
-      "weight": 897481
+      "weight": 900059
     },
     {
       "appid": 1091500,
@@ -73,7 +73,7 @@
       "isFree": false,
       "cover": "assets/games/1091500.jpg",
       "link": "https://store.steampowered.com/app/1091500",
-      "weight": 929102
+      "weight": 931203
     },
     {
       "appid": 1245620,
@@ -97,7 +97,7 @@
       "isFree": false,
       "cover": "assets/games/1245620.jpg",
       "link": "https://store.steampowered.com/app/1245620",
-      "weight": 844686
+      "weight": 845714
     },
     {
       "appid": 292030,
@@ -120,7 +120,7 @@
       "isFree": false,
       "cover": "assets/games/292030.jpg",
       "link": "https://store.steampowered.com/app/292030",
-      "weight": 870230
+      "weight": 870772
     },
     {
       "appid": 814380,
@@ -144,7 +144,7 @@
       "isFree": false,
       "cover": "assets/games/814380.jpg",
       "link": "https://store.steampowered.com/app/814380",
-      "weight": 265216
+      "weight": 265550
     },
     {
       "appid": 1086940,
@@ -169,7 +169,7 @@
       "isFree": false,
       "cover": "assets/games/1086940.jpg",
       "link": "https://store.steampowered.com/app/1086940",
-      "weight": 772510
+      "weight": 773247
     },
     {
       "appid": 435150,
@@ -194,7 +194,7 @@
       "isFree": false,
       "cover": "assets/games/435150.jpg",
       "link": "https://store.steampowered.com/app/435150",
-      "weight": 182916
+      "weight": 183086
     },
     {
       "appid": 489830,
@@ -217,7 +217,7 @@
       "isFree": false,
       "cover": "assets/games/489830.jpg",
       "link": "https://store.steampowered.com/app/489830",
-      "weight": 226940
+      "weight": 227284
     },
     {
       "appid": 377160,
@@ -240,7 +240,7 @@
       "isFree": false,
       "cover": "assets/games/377160.jpg",
       "link": "https://store.steampowered.com/app/377160",
-      "weight": 293493
+      "weight": 293679
     },
     {
       "appid": 413150,
@@ -265,7 +265,7 @@
       "isFree": false,
       "cover": "assets/games/413150.jpg",
       "link": "https://store.steampowered.com/app/413150",
-      "weight": 912725
+      "weight": 914191
     },
     {
       "appid": 367520,
@@ -290,7 +290,7 @@
       "isFree": false,
       "cover": "assets/games/367520.jpg",
       "link": "https://store.steampowered.com/app/367520",
-      "weight": 515669
+      "weight": 517224
     },
     {
       "appid": 1145360,
@@ -315,7 +315,7 @@
       "isFree": false,
       "cover": "assets/games/1145360.jpg",
       "link": "https://store.steampowered.com/app/1145360",
-      "weight": 289495
+      "weight": 289750
     },
     {
       "appid": 105600,
@@ -341,7 +341,7 @@
       "isFree": false,
       "cover": "assets/games/105600.jpg",
       "link": "https://store.steampowered.com/app/105600",
-      "weight": 1256613
+      "weight": 1257740
     },
     {
       "appid": 1794680,
@@ -367,7 +367,7 @@
       "isFree": false,
       "cover": "assets/games/1794680.jpg",
       "link": "https://store.steampowered.com/app/1794680",
-      "weight": 254978
+      "weight": 255119
     },
     {
       "appid": 632360,
@@ -391,7 +391,7 @@
       "isFree": false,
       "cover": "assets/games/632360.jpg",
       "link": "https://store.steampowered.com/app/632360",
-      "weight": 244222
+      "weight": 244452
     },
     {
       "appid": 548430,
@@ -414,7 +414,7 @@
       "isFree": false,
       "cover": "assets/games/548430.jpg",
       "link": "https://store.steampowered.com/app/548430",
-      "weight": 308308
+      "weight": 308462
     },
     {
       "appid": 588650,
@@ -439,7 +439,7 @@
       "isFree": false,
       "cover": "assets/games/588650.jpg",
       "link": "https://store.steampowered.com/app/588650",
-      "weight": 158305
+      "weight": 158427
     },
     {
       "appid": 391540,
@@ -463,7 +463,7 @@
       "isFree": false,
       "cover": "assets/games/391540.jpg",
       "link": "https://store.steampowered.com/app/391540",
-      "weight": 316955
+      "weight": 317514
     },
     {
       "appid": 250900,
@@ -486,7 +486,7 @@
       "isFree": false,
       "cover": "assets/games/250900.jpg",
       "link": "https://store.steampowered.com/app/250900",
-      "weight": 434242
+      "weight": 435377
     },
     {
       "appid": 322330,
@@ -514,7 +514,7 @@
       "isFree": false,
       "cover": "assets/games/322330.jpg",
       "link": "https://store.steampowered.com/app/322330",
-      "weight": 383962
+      "weight": 384182
     },
     {
       "appid": 264710,
@@ -538,7 +538,7 @@
       "isFree": false,
       "cover": "assets/games/264710.jpg",
       "link": "https://store.steampowered.com/app/264710",
-      "weight": 346020
+      "weight": 346402
     },
     {
       "appid": 346110,
@@ -565,7 +565,7 @@
       "isFree": false,
       "cover": "assets/games/346110.jpg",
       "link": "https://store.steampowered.com/app/346110",
-      "weight": 591553
+      "weight": 591873
     },
     {
       "appid": 892970,
@@ -591,7 +591,7 @@
       "isFree": false,
       "cover": "assets/games/892970.jpg",
       "link": "https://store.steampowered.com/app/892970",
-      "weight": 504657
+      "weight": 504966
     },
     {
       "appid": 242760,
@@ -617,7 +617,7 @@
       "isFree": false,
       "cover": "assets/games/242760.jpg",
       "link": "https://store.steampowered.com/app/242760",
-      "weight": 587629
+      "weight": 588442
     },
     {
       "appid": 294100,
@@ -642,7 +642,7 @@
       "isFree": false,
       "cover": "assets/games/294100.jpg",
       "link": "https://store.steampowered.com/app/294100",
-      "weight": 213913
+      "weight": 214194
     },
     {
       "appid": 730,
@@ -666,7 +666,7 @@
       "isFree": true,
       "cover": "assets/games/730.jpg",
       "link": "https://store.steampowered.com/app/730",
-      "weight": 5393397
+      "weight": 5398984
     },
     {
       "appid": 550,
@@ -689,7 +689,7 @@
       "isFree": false,
       "cover": "assets/games/550.jpg",
       "link": "https://store.steampowered.com/app/550",
-      "weight": 831303
+      "weight": 832615
     },
     {
       "appid": 379720,
@@ -712,7 +712,7 @@
       "isFree": false,
       "cover": "assets/games/379720.jpg",
       "link": "https://store.steampowered.com/app/379720",
-      "weight": 157007
+      "weight": 157154
     },
     {
       "appid": 220,
@@ -735,7 +735,7 @@
       "isFree": false,
       "cover": "assets/games/220.jpg",
       "link": "https://store.steampowered.com/app/220",
-      "weight": 206846
+      "weight": 207210
     },
     {
       "appid": 620,
@@ -759,7 +759,7 @@
       "isFree": false,
       "cover": "assets/games/620.jpg",
       "link": "https://store.steampowered.com/app/620",
-      "weight": 394595
+      "weight": 395098
     },
     {
       "appid": 236390,
@@ -768,10 +768,10 @@
       "dev": "Gaijin Entertainment",
       "pub": "Gaijin Network Ltd",
       "shots": [
-        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236390/de6d75a09c3cd2a91ae9d6aadded27206ca1808b/ss_de6d75a09c3cd2a91ae9d6aadded27206ca1808b.600x338.jpg?t=1797412150",
-        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236390/daeda92c32f35b4904b01e6d4b397914855e8546/ss_daeda92c32f35b4904b01e6d4b397914855e8546.600x338.jpg?t=1797412150",
-        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236390/2b6c820e2a49d38b1de82d96e369b861319c057f/ss_2b6c820e2a49d38b1de82d96e369b861319c057f.600x338.jpg?t=1797412150",
-        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236390/33d8e5aba677bb107c838e2abaff51289fbc4035/ss_33d8e5aba677bb107c838e2abaff51289fbc4035.600x338.jpg?t=1797412150"
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236390/de6d75a09c3cd2a91ae9d6aadded27206ca1808b/ss_de6d75a09c3cd2a91ae9d6aadded27206ca1808b.600x338.jpg?t=1798181521",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236390/daeda92c32f35b4904b01e6d4b397914855e8546/ss_daeda92c32f35b4904b01e6d4b397914855e8546.600x338.jpg?t=1798181521",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236390/2b6c820e2a49d38b1de82d96e369b861319c057f/ss_2b6c820e2a49d38b1de82d96e369b861319c057f.600x338.jpg?t=1798181521",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236390/33d8e5aba677bb107c838e2abaff51289fbc4035/ss_33d8e5aba677bb107c838e2abaff51289fbc4035.600x338.jpg?t=1798181521"
       ],
       "desc": "War Thunder上最全面的免费、跨平台大型多人在线军事类游戏，专注于二战和冷战时期的航空、装甲车辆和海军舰艇。现在就加入进来参与在地面、天空和海洋进行的主要战事，并和来自全球各地的几百万玩家们在不断变化的环境中战斗。",
       "genres": [
@@ -785,7 +785,7 @@
       "isFree": true,
       "cover": "assets/games/236390.jpg",
       "link": "https://store.steampowered.com/app/236390",
-      "weight": 2004
+      "weight": 2005
     },
     {
       "appid": 289070,
@@ -808,7 +808,7 @@
       "isFree": false,
       "cover": "assets/games/289070.jpg",
       "link": "https://store.steampowered.com/app/289070",
-      "weight": 278823
+      "weight": 279015
     },
     {
       "appid": 281990,
@@ -832,7 +832,7 @@
       "isFree": false,
       "cover": "assets/games/281990.jpg",
       "link": "https://store.steampowered.com/app/281990",
-      "weight": 148832
+      "weight": 149228
     },
     {
       "appid": 1466860,
@@ -855,7 +855,7 @@
       "isFree": false,
       "cover": "assets/games/1466860.jpg",
       "link": "https://store.steampowered.com/app/1466860",
-      "weight": 74159
+      "weight": 74293
     },
     {
       "appid": 323190,
@@ -879,7 +879,7 @@
       "isFree": false,
       "cover": "assets/games/323190.jpg",
       "link": "https://store.steampowered.com/app/323190",
-      "weight": 116244
+      "weight": 116406
     },
     {
       "appid": 457140,
@@ -903,7 +903,7 @@
       "isFree": false,
       "cover": "assets/games/457140.jpg",
       "link": "https://store.steampowered.com/app/457140",
-      "weight": 138440
+      "weight": 138571
     },
     {
       "appid": 255710,
@@ -927,7 +927,7 @@
       "isFree": false,
       "cover": "assets/games/255710.jpg",
       "link": "https://store.steampowered.com/app/255710",
-      "weight": 229598
+      "weight": 229714
     },
     {
       "appid": 779340,
@@ -951,7 +951,7 @@
       "isFree": false,
       "cover": "assets/games/779340.jpg",
       "link": "https://store.steampowered.com/app/779340",
-      "weight": 72947
+      "weight": 72975
     },
     {
       "appid": 268500,
@@ -974,7 +974,7 @@
       "isFree": false,
       "cover": "assets/games/268500.jpg",
       "link": "https://store.steampowered.com/app/268500",
-      "weight": 80834
+      "weight": 80884
     },
     {
       "appid": 1426210,
@@ -998,7 +998,7 @@
       "isFree": false,
       "cover": "assets/games/1426210.jpg",
       "link": "https://store.steampowered.com/app/1426210",
-      "weight": 225346
+      "weight": 226034
     },
     {
       "appid": 1551360,
@@ -1025,7 +1025,7 @@
       "isFree": false,
       "cover": "assets/games/1551360.jpg",
       "link": "https://store.steampowered.com/app/1551360",
-      "weight": 265418
+      "weight": 265835
     },
     {
       "appid": 227300,
@@ -1049,7 +1049,7 @@
       "isFree": false,
       "cover": "assets/games/227300.jpg",
       "link": "https://store.steampowered.com/app/227300",
-      "weight": 802758
+      "weight": 803775
     },
     {
       "appid": 1222670,
@@ -1075,7 +1075,7 @@
       "isFree": true,
       "cover": "assets/games/1222670.jpg",
       "link": "https://store.steampowered.com/app/1222670",
-      "weight": 83574
+      "weight": 83575
     },
     {
       "appid": 2050650,
@@ -1099,7 +1099,7 @@
       "isFree": false,
       "cover": "assets/games/2050650.jpg",
       "link": "https://store.steampowered.com/app/2050650",
-      "weight": 199699
+      "weight": 200511
     },
     {
       "appid": 739630,
@@ -1124,7 +1124,7 @@
       "isFree": false,
       "cover": "assets/games/739630.jpg",
       "link": "https://store.steampowered.com/app/739630",
-      "weight": 690201
+      "weight": 690456
     },
     {
       "appid": 214490,
@@ -1147,7 +1147,7 @@
       "isFree": false,
       "cover": "assets/games/214490.jpg",
       "link": "https://store.steampowered.com/app/214490",
-      "weight": 49362
+      "weight": 49397
     }
   ]
 }
